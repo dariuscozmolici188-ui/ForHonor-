@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Honor | Enciclopedia Războinicilor - Ediția Extinsă</title>
+    <style>
+        :root {
+            --knight-gold: #ffd700;
+            --viking-red: #8b0000;
+            --samurai-teal: #008080;
+            --wulin-purple: #4b0082;
+            --outlander-sand: #c2b280;
+            --combat-orange: #ff4500;
+            --bg-dark: #0a0a0a;
+            --card-bg: #1e1e1e;
+            --text-main: #e0e0e0;
+        }
+
+        body {
+            font-family: 'Cambria', 'Cochin', Georgia, Times, 'Times New Roman', serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            margin: 0;
+            line-height: 1.8;
+        }
+
+        header {
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://upload.wikimedia.org/wikipedia/en/thumb/d/d5/For_Honor_cover_art.jpg/250px-For_Honor_cover_art.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border-bottom: 5px solid var(--combat-orange);
+            animation: fadeInHeader 2.5s ease-out;
+        }
+
+        h1 {
+            font-size: 5rem;
+            text-transform: uppercase;
+            letter-spacing: 15px;
+            margin: 0;
+            text-shadow: 0 0 25px rgba(255, 69, 0, 0.7);
+        }
+
+        header p {
+            font-size: 1.5rem;
+            font-style: italic;
+            color: #aaa;
+        }
+
+        .game-image-container {
+            text-align: center;
+            margin: -100px auto 40px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .game-image {
+            max-width: 80%;
+            border: 8px solid #000;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            border-radius: 4px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+
+        section {
+            margin-bottom: 60px;
+            padding: 30px;
+            background: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.6);
+            border: 1px solid #333;
+            transition: all 0.3s ease;
+        }
+
+        section:hover {
+            transform: translateY(-8px);
+            border-color: #555;
+        }
+
+        .origin-box {
+            border-left: 6px solid #fff;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            border-bottom: 2px solid #444;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .combat-section h2 { border-color: var(--combat-orange); }
+
+        .faction-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .faction-card {
+            padding: 20px;
+            border-top: 6px solid;
+            background: #181818;
+            border-radius: 4px;
+        }
+
+        /* Culori Facțiuni */
+        .knights { border-color: var(--knight-gold); }
+        .vikings { border-color: var(--viking-red); }
+        .samurai { border-color: var(--samurai-teal); }
+        .wulin { border-color: var(--wulin-purple); }
+        .outlanders { border-color: var(--outlander-sand); }
+
+        .faction-desc {
+            font-style: italic;
+            color: #bbb;
+            margin-bottom: 15px;
+        }
+
+        .hero-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .hero-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid #2a2a2a;
+            transition: all 0.3s;
+        }
+
+        .hero-list li:hover {
+            padding-left: 15px;
+            background: rgba(255,255,255,0.03);
+        }
+
+        .hero-name {
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: #fff;
+        }
+
+        .hero-class {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-left: 10px;
+        }
+
+        /* Speciale - Combat */
+        .combat-feat {
+            color: var(--combat-orange);
+            font-weight: bold;
+        }
+
+        /* Puzzle Section */
+        .puzzle-section {
+            background: #1a1a2e;
+            border: 2px solid #16161d;
+            text-align: center;
+        }
+
+        .puzzle-question {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .puzzle-options {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .puzzle-btn {
+            background: #252525;
+            color: #fff;
+            border: 2px solid #444;
+            padding: 10px 20px;
+            font-size: 1rem;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+
+        .puzzle-btn:hover {
+            background: #333;
+            border-color: #fff;
+        }
+
+        #puzzle-result {
+            margin-top: 20px;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        /* Efecte Speciale */
+        @keyframes fadeInHeader {
+            0% { opacity: 0; transform: translateY(-20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .pulse {
+            animation: pulse-animation 2.5s infinite;
+        }
+
+        @keyframes pulse-animation {
+            0% { text-shadow: 0 0 15px rgba(255, 69, 0, 0.5); }
+            50% { text-shadow: 0 0 35px rgba(255, 69, 0, 1); }
+            100% { text-shadow: 0 0 15px rgba(255, 69, 0, 0.5); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 class="pulse">FOR HONOR</h1>
+        <p>Onoare. Sânge. Oțel. Războiul continuă.</p>
+    </header>
+
+    <div class="game-image-container">
+        <img src="https://upload.wikimedia.org/wikipedia/en/thumb/d/d5/For_Honor_cover_art.jpg/250px-For_Honor_cover_art.jpg" alt="Eroii Principali For Honor" class="game-image">
+    </div>
+
+    <div class="container">
+        
+        <section class="origin-box">
+            <h2>Originea Conflictului (Războiul Milenar)</h2>
+            <p>
+                <strong>For Honor</strong> descrie o lume medievală alternativă, devastată de un eveniment catastrofal cunoscut sub numele de <strong>Cataclismul</strong>. Această apocalipsă a fracturat pământul, a secat resursele și a aruncat marile civilizații în haos. Timp de peste o mie de ani, trei mari facțiuni au luptat neîncetat pentru supraviețuire.
+            </p>
+            <p>
+                Deși inițial luptau din necesitate, conflictul a fost alimentat artificial de entități precum **Apollyon**, lidera **Legiunii Blackstone**, care credea că „Lupii” (războinicii adevărați) trebuie separați de „Oi” (cei care doresc pacea). Chiar și după moartea ei, cicatricile războiului rămân adânci, iar alianțele sunt fragile în fața noilor amenințări.
+            </p>
+        </section>
+
+        <section class="combat-section">
+            <h2>Sistemul de Luptă: Arta Bătăliei</h2>
+            <p>
+                Elementul central al jocului For Honor este sistemul său de luptă visceral și inovator, numit <strong>„Art of Battle”</strong>. Acesta nu este un simplu joc de „button mashing”, ci un test de reflexe, tactică și citire a adversarului.
+            </p>
+            <div class="faction-grid">
+                <div>
+                    <h3>Garda și Direcția</h3>
+                    <p>Luptătorii adoptă o gardă activă în trei direcții: <strong class="combat-feat">SUS, STÂNGA, DREAPTA</strong>. Pentru a bloca, trebuie să îți potrivești garda cu direcția atacului adversarului.</p>
+                </div>
+                <div>
+                    <h3>Mecanici Avansate</h3>
+                    <p>Lupta include atacuri Ușoare și Grele, <strong class="combat-feat">Parări</strong> (blocare perfectă la momentul impactului), <strong class="combat-feat">Deflect-uri</strong> (pentru asasini), <strong class="combat-feat">Guard Break</strong> (pentru a sparge apărarea) și atacuri <strong class="combat-feat">Imblocabile</strong> (marcate cu o flacără portocalie).</p>
+                </div>
+            </div>
+        </section>
+
+        <h2>Facțiuni și Eroi</h2>
+        
+        <div class="faction-grid">
+            <div class="faction-card knights">
+                <h3>Legiunea de Fier (Knights)</h3>
+                <p class="faction-desc">Protectorii ordinii și credinței, luptând în armuri grele de oțel.</p>
+                <ul class="hero-list">
+                    <li><span class="hero-name">Warden</span><span class="hero-class">[Vanguard]</span> - Specialist în spada lungă, adaptabil și onorabil.</li>
+                    <li><span class="hero-name">Conqueror</span><span class="hero-class">[Heavy]</span> - Un infractor forțat la luptă, maestru al scutului și buzduganului.</li>
+                    <li><span class="hero-name">Peacekeeper</span><span class="hero-class">[Assassin]</span> - Agilă, folosește pumnale cu otravă pentru a sângera inamicul.</li>
+                    <li><span class="hero-name">Black Prior</span><span class="hero-class">[Heavy]</span> - Un maestru al apărării cu un scut imens, capabil să contracareze orice atac.</li>
+                </ul>
+            </div>
+
+            <div class="faction-card vikings">
+                <h3>Warborn (Vikings)</h3>
+                <p class="faction-desc">Războinici brutali din nord, căutând o moarte glorioasă în luptă.</p>
+                <ul class="hero-list">
+                    <li><span class="hero-name">Raider</span><span class="hero-class">[Vanguard]</span> - Înalt, puternic, luptă cu o secure mare daneză.</li>
+                    <li><span class="hero-name">Warlord</span><span class="hero-class">[Heavy]</span> - Liderul tribului, luptă cu sabie și un scut rotund solid.</li>
+                    <li><span class="hero-name">Shaman</span><span class="hero-class">[Assassin]</span> - O luptătoare sălbatică, atrasă de mirosul sângelui adversarului.</li>
+                    <li><span class="hero-name">Jormungandr</span><span class="hero-class">[Heavy]</span> - Un fanatic al cultului șarpelui, folosește un ciocan de război devastator.</li>
+                </ul>
+            </div>
+
+            <div class="faction-card samurai">
+                <h3>Imperiul Răsăritului (Samurai)</h3>
+                <p class="faction-desc">Maeștri ai preciziei și disciplinei, veniți din ținuturile mlaștinoase.</p>
+                <ul class="hero-list">
+                    <li><span class="hero-name">Kensei</span><span class="hero-class">[Vanguard]</span> - Maestrul sabiei nodachi, cu un stil elegant și letal.</li>
+                    <li><span class="hero-name">Orochi</span><span class="hero-class">[Assassin]</span> - Rapid ca un fulger, maestru în arta katanei.</li>
+                    <li><span class="hero-name">Nobushi</span><span class="hero-class">[Hybrid]</span> - Luptătoare cu raza lungă, folosește o suliță naginata.</li>
+                    <li><span class="hero-name">Hitokiri</span><span class="hero-class">[Heavy]</span> - Un călău nemilos, folosind o secure mare masivă (masakari).</li>
+                </ul>
+            </div>
+
+            <div class="faction-card wulin">
+                <h3>Dinastia Wu Lin</h3>
+                <p class="faction-desc">Războinici chinezi disciplinați, maeștri ai artelor marțiale vechi.</p>
+                <ul class="hero-list">
+                    <li><span class="hero-name">Tiandi</span><span class="hero-class">[Vanguard]</span> - Un dansator pe câmpul de luptă, adaptabil și greu de lovit.</li>
+                    <li><span class="hero-name">Shaolin</span><span class="hero-class">[Hybrid]</span> - Un călugăr războinic, folosește un toiag și postura Qi.</li>
+                    <li><span class="hero-name">Zhanhu</span><span class="hero-class">[Hybrid]</span> - Specialist în atacuri imblocabile, mânuind sabia changdao.</li>
+                </ul>
+            </div>
+
+            <div class="faction-card outlanders">
+                <h3>Călătorii (Outlanders)</h3>
+                <p class="faction-desc">Luptători unici, fără afilieri mari, aduși de pe toate continentele.</p>
+                <ul class="hero-list">
+                    <li><span class="hero-name">Pirate</span><span class="hero-class">[Hybrid]</span> - Combină sabie și pistol într-un stil imprevizibil.</li>
+                    <li><span class="hero-name">Medjay</span><span class="hero-class">[Hybrid]</span> - Un gardian egiptean, folosește un sceptru transformabil.</li>
+                </ul>
+            </div>
+        </div>
+
+        <section class="puzzle-section">
+            <h2>Mic Puzzle Interactiv</h2>
+            <p>Demonstrează că ești un adevărat războinic! Ghicește eroul din descriere.</p>
+            
+            <div id="puzzle-content">
+                <p class="puzzle-question">"El este un lider brutal, nu poartă armură pe piept și luptă cu o secure imensă (Great Axe). El a condus atacul Vikingilor în campanie."</p>
+                <div class="puzzle-options">
+                    <button class="puzzle-btn" onclick="checkAnswer('Warden')">Warden</button>
+                    <button class="puzzle-btn" onclick="checkAnswer('Raider')">Raider</button>
+                    <button class="puzzle-btn" onclick="checkAnswer('Kensei')">Kensei</button>
+                    <button class="puzzle-btn" onclick="checkAnswer('Warlord')">Warlord</button>
+                </div>
+            </div>
+            
+            <p id="puzzle-result"></p>
+        </section>
+
+    </div>
+
+    <script>
+        function checkAnswer(answer) {
+            const resultElement = document.getElementById('puzzle-result');
+            if (answer === 'Raider') {
+                resultElement.textContent = "Corect! Ești un adevărat lup al nordului! Raider este răspunsul.";
+                resultElement.style.color = "lightgreen";
+            } else {
+                resultElement.textContent = "Incorect. Mai încearcă! Amintește-ți: secure imensă și fără armură.";
+                resultElement.style.color = "red";
+            }
+        }
+    </script>
+
+</body>
+</html>
